@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Verify Pass</title>
+
+<style>
+
+body{
+    background:#f5f7fa;
+    font-family:Arial;
+}
+
+.container{
+    width:500px;
+    background:white;
+    margin:50px auto;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 15px lightgray;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:15px 0;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:8px;
+}
+
+.result{
+    margin-top:20px;
+    background:#eef2ff;
+    padding:20px;
+    border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🔍 Verify CloudPass</h2>
+
+<form method="POST">
+
+<input
+    type="text"
+    name="pass_id"
+    placeholder="Enter Pass ID"
+    required>
+
+<button>
+    Verify Pass
+</button>
+
+</form>
+
+{% if result %}
+
+<div class="result">
+
+<h3>✅ Pass Verified</h3>
+
+<p><b>Pass ID:</b> {{result[0]}}</p>
+<p><b>Source:</b> {{result[1]}}</p>
+<p><b>Destination:</b> {{result[2]}}</p>
+<p><b>Pass Type:</b> {{result[3]}}</p>
+<p><b>Amount:</b> ₹{{result[4]}}</p>
+<p><b>Status:</b> {{result[5]}}</p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>

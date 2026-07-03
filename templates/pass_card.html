@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CloudPass Digital Bus Pass</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            background:#f3f6fb;
+            font-family:Arial, sans-serif;
+            padding:40px;
+        }
+
+        .card{
+            width:700px;
+            margin:auto;
+            background:white;
+            border-radius:20px;
+            overflow:hidden;
+            box-shadow:0px 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .header{
+            background:#1e3a8a;
+            color:white;
+            padding:25px;
+            text-align:center;
+        }
+
+        .content{
+            display:flex;
+            justify-content:space-between;
+            padding:30px;
+        }
+
+        .details{
+            width:60%;
+        }
+
+        .details p{
+            margin:15px 0;
+            font-size:18px;
+        }
+
+        .qr{
+            width:35%;
+            text-align:center;
+        }
+
+        .qr img{
+            width:150px;
+        }
+
+        .status{
+            background:#16a34a;
+            color:white;
+            padding:8px 15px;
+            border-radius:20px;
+        }
+
+        .footer{
+            text-align:center;
+            padding:20px;
+            background:#f1f5f9;
+        }
+
+        .btn{
+            background:#2563eb;
+            color:white;
+            padding:12px 25px;
+            text-decoration:none;
+            border-radius:10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="header">
+        <h1>☁️ CloudPass System</h1>
+        <h3>Digital Bus Pass</h3>
+    </div>
+
+    <div class="content">
+
+        <div class="details">
+
+            <p><b>Pass ID:</b> {{pass_id}}</p>
+
+            <p><b>Source:</b> {{source}}</p>
+
+            <p><b>Destination:</b> {{destination}}</p>
+
+            <p><b>Pass Type:</b> {{pass_type}}</p>
+
+            <p><b>Amount:</b> ₹{{amount}}</p>
+
+            <p>
+                <b>Status:</b>
+                <span class="status">
+                    Approved
+                </span>
+            </p>
+
+        </div>
+
+        <div class="qr">
+
+            <h3>QR Verification</h3>
+
+            <img src="/{{qr_path}}">
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+
+    <a href="/download/{{pass_id}}" class="btn">
+        📄 Download PDF
+    </a>
+
+    &nbsp;&nbsp;
+
+    <a href="/dashboard" class="btn">
+        Dashboard
+    </a>
+
+</div>
+
+</div>
+
+</body>
+</html>

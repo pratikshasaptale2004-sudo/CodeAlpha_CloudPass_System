@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f5f7fa;
+    padding:30px;
+}
+
+.cards{
+    display:flex;
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    width:220px;
+    border-radius:15px;
+    box-shadow:0 5px 15px lightgray;
+}
+
+table{
+    width:100%;
+    background:white;
+    border-collapse:collapse;
+}
+
+th{
+    background:#1e3a8a;
+    color:white;
+    padding:15px;
+}
+
+td{
+    padding:15px;
+    text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>☁️ CloudPass Admin Dashboard</h1>
+
+<div class="cards">
+
+<div class="card">
+<h2>{{total_users}}</h2>
+<p>Total Users</p>
+</div>
+
+<div class="card">
+<h2>{{total_passes}}</h2>
+<p>Total Passes</p>
+</div>
+
+<div class="card">
+<h2>{{pending}}</h2>
+<p>Pending</p>
+</div>
+
+<div class="card">
+<h2>{{approved}}</h2>
+<p>Approved</p>
+</div>
+
+</div>
+
+<table>
+
+<tr>
+    <th>Pass ID</th>
+    <th>Source</th>
+    <th>Destination</th>
+    <th>Type</th>
+    <th>Status</th>
+</tr>
+
+{% for p in passes %}
+
+<tr>
+    <td>{{p[1]}}</td>
+    <td>{{p[2]}}</td>
+    <td>{{p[3]}}</td>
+    <td>{{p[4]}}</td>
+    <td>{{p[5]}}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>

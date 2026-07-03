@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - CloudPass</title>
+
+    <style>
+
+        body{
+            margin:0;
+            font-family:Arial;
+            background:#f5f7fa;
+        }
+
+        .navbar{
+            background:#1e3a8a;
+            color:white;
+            padding:20px;
+            display:flex;
+            justify-content:space-between;
+        }
+
+        .container{
+            padding:40px;
+        }
+
+        .cards{
+            display:flex;
+            gap:20px;
+            flex-wrap:wrap;
+        }
+
+        .card{
+            background:white;
+            width:250px;
+            padding:25px;
+            border-radius:15px;
+            box-shadow:0 5px 15px lightgray;
+        }
+
+        .btn{
+            background:#2563eb;
+            color:white;
+            padding:12px 20px;
+            border-radius:10px;
+            text-decoration:none;
+            display:inline-block;
+            margin-top:20px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <h2>☁️ CloudPass Dashboard</h2>
+    <h3>Welcome User</h3>
+</div>
+
+<div class="container">
+
+    <div class="cards">
+
+        <a href="/mypasses" style="text-decoration:none;color:black;">
+<div class="card">
+    <h2>🎫</h2>
+    <h3>My Passes</h3>
+    <p>View your bus passes</p>
+</div>
+</a>
+
+        <div class="card">
+            <h2>🚌</h2>
+            <h3>Apply Pass</h3>
+            <p>Apply for new bus pass</p>
+        </div>
+
+        <div class="card">
+            <h2>☁️</h2>
+            <h3>Cloud Storage</h3>
+            <p>Secure centralized data</p>
+        </div>
+
+        <div class="card">
+            <h2>📊</h2>
+            <h3>Status</h3>
+            <p>Track applications</p>
+        </div>
+
+    </div>
+
+    <a href="/apply" class="btn">
+        Apply For Bus Pass
+    </a>
+
+</div>
+
+</body>
+</html>

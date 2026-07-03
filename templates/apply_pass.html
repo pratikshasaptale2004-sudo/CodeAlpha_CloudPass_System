@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Apply Bus Pass</title>
+
+    <style>
+        body{
+            font-family:Arial;
+            background:#f5f7fa;
+        }
+
+        .container{
+            width:500px;
+            background:white;
+            margin:50px auto;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 5px 15px lightgray;
+        }
+
+        h2{
+            text-align:center;
+            color:#1e3a8a;
+        }
+
+        input,select{
+            width:100%;
+            padding:12px;
+            margin-top:10px;
+            margin-bottom:15px;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            background:#2563eb;
+            color:white;
+            border:none;
+            border-radius:8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🚌 Apply For Bus Pass</h2>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="source"
+            placeholder="Source City"
+            required>
+
+        <input
+            type="text"
+            name="destination"
+            placeholder="Destination City"
+            required>
+
+        <select name="pass_type">
+
+            <option>Monthly</option>
+            <option>Quarterly</option>
+            <option>Yearly</option>
+
+        </select>
+
+        <button type="submit">
+            Apply
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
