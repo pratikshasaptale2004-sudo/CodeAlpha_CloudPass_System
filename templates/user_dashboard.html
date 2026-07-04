@@ -1,26 +1,60 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Dashboard - CloudPass</title>
+    <title>CloudPass Dashboard</title>
 
     <style>
 
-        body{
+        *{
             margin:0;
+            padding:0;
+            box-sizing:border-box;
             font-family:Arial;
-            background:#f5f7fa;
         }
 
-        .navbar{
+        body{
+            background:#f4f7fc;
+            display:flex;
+        }
+
+        /* Sidebar */
+
+        .sidebar{
+            width:250px;
+            height:100vh;
             background:#1e3a8a;
             color:white;
-            padding:20px;
-            display:flex;
-            justify-content:space-between;
+            padding:30px;
         }
 
-        .container{
-            padding:40px;
+        .sidebar h2{
+            margin-bottom:40px;
+        }
+
+        .sidebar a{
+            display:block;
+            color:white;
+            text-decoration:none;
+            padding:15px;
+            margin-bottom:10px;
+            border-radius:10px;
+        }
+
+        .sidebar a:hover{
+            background:#2563eb;
+        }
+
+        /* Main */
+
+        .main{
+            flex:1;
+            padding:30px;
+        }
+
+        .header{
+            display:flex;
+            justify-content:space-between;
+            margin-bottom:30px;
         }
 
         .cards{
@@ -31,20 +65,32 @@
 
         .card{
             background:white;
-            width:250px;
+            width:220px;
             padding:25px;
             border-radius:15px;
-            box-shadow:0 5px 15px lightgray;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .card h1{
+            color:#2563eb;
+            margin-bottom:10px;
+        }
+
+        .quick{
+            margin-top:40px;
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
         }
 
         .btn{
             background:#2563eb;
             color:white;
+            text-decoration:none;
             padding:12px 20px;
             border-radius:10px;
-            text-decoration:none;
-            display:inline-block;
-            margin-top:20px;
+            margin-right:10px;
         }
 
     </style>
@@ -52,48 +98,201 @@
 
 <body>
 
-<div class="navbar">
-    <h2>☁️ CloudPass Dashboard</h2>
-    <h3>Welcome User</h3>
-</div>
+    <!-- Sidebar -->
 
-<div class="container">
+    <div class="sidebar">
 
-    <div class="cards">
+        <h2>☁️ CloudPass</h2>
 
-        <a href="/mypasses" style="text-decoration:none;color:black;">
-<div class="card">
-    <h2>🎫</h2>
-    <h3>My Passes</h3>
-    <p>View your bus passes</p>
-</div>
-</a>
-
-        <div class="card">
-            <h2>🚌</h2>
-            <h3>Apply Pass</h3>
-            <p>Apply for new bus pass</p>
-        </div>
-
-        <div class="card">
-            <h2>☁️</h2>
-            <h3>Cloud Storage</h3>
-            <p>Secure centralized data</p>
-        </div>
-
-        <div class="card">
-            <h2>📊</h2>
-            <h3>Status</h3>
-            <p>Track applications</p>
-        </div>
+        <a href="/dashboard">🏠 Dashboard</a>
+        <a href="/apply">🚌 Apply Pass</a>
+        <a href="/mypasses">🎫 My Passes</a>
+        <a href="/verify">🔍 Verify Pass</a>
+        <a href="/">🚪 Logout</a>
 
     </div>
 
-    <a href="/apply" class="btn">
-        Apply For Bus Pass
-    </a>
+    <!-- Main -->
+
+    <div class="main">
+
+        <div class="header">
+
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome to CloudPass System</p>
+            </div>
+
+            <div>
+                <h3>👩 Pratiksha</h3>
+            </div>
+
+        </div>
+
+        <!-- Statistics -->
+
+        <div class="cards">
+
+            <div class="card">
+                <h1>{{total}}</h1>
+                <p>Total Passes</p>
+            </div>
+
+            <div class="card">
+                <h1>{{pending}}</h1>
+                <p>Pending</p>
+            </div>
+
+            <div class="card">
+                <h1>{{approved}}</h1>
+                <p>Verified</p>
+            </div>
+
+        </div>
+        <br><br>
+
+<div class="card" style="width:100%;">
+
+    <h2>Recent Applications</h2>
+
+    <table width="100%" cellpadding="10">
+
+        <tr>
+            <th>Pass ID</th>
+            <th>Route</th>
+            <th>Type</th>
+            <th>Status</th>
+        </tr>
+
+        {% for p in recent %}
+
+        <tr>
+            <td>{{p[0]}}</td>
+
+            <td>
+                {{p[1]}} →
+                {{p[2]}}
+            </td>
+
+            <td>
+                {{p[3]}}
+            </td>
+
+            <td>
+                {{p[4]}}
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
 
 </div>
+
+        <!-- Quick Actions -->
+
+        <div class="quick">
+
+            <h2>Quick Actions</h2>
+
+            <br>
+
+            <a href="/apply" class="btn">
+                Apply New Pass
+            </a>
+
+            <a href="/mypasses" class="btn">
+                View Passes
+            </a>
+
+        </div>
+
+    </div>
+    <br><br>
+
+<div class="quick">
+
+    <h2>👩 User Profile</h2>
+
+    <br>
+
+    <p>
+        <b>Name:</b>
+        Pratiksha Saptale
+    </p>
+
+    <br>
+
+    <p>
+        <b>Role:</b>
+        Passenger
+    </p>
+
+    <br>
+
+    <p>
+        <b>Status:</b>
+        Active
+    </p>
+
+    <br>
+
+    <p>
+        <b>Cloud ID:</b>
+        CP-USER-001
+    </p>
+
+</div>
+<br><br>
+
+<div class="quick">
+
+    <h2>📋 Recent Activity</h2>
+
+    <br>
+
+    <p>✅ User Registration Completed</p>
+
+    <br>
+
+    <p>✅ Login Authentication Successful</p>
+
+    <br>
+
+    <p>✅ Bus Pass Applied</p>
+
+    <br>
+
+    <p>✅ QR Code Generated</p>
+
+    <br>
+
+    <p>✅ PDF Bus Pass Downloaded</p>
+
+</div>
+<footer
+style="
+margin-top:40px;
+text-align:center;
+padding:20px;
+color:gray;
+">
+
+    <hr>
+    <br>
+
+    © 2026 CloudPass System
+
+    <br><br>
+
+    Cloud-Based Bus Pass Management Platform
+
+    <br><br>
+
+    Developed by
+    <b>Pratiksha Saptale</b>
+
+</footer>
 
 </body>
 </html>

@@ -116,14 +116,53 @@ def login():
     return render_template('login.html')
 
 
-# ==========================
-# DASHBOARD
-# ==========================
 @app.route('/dashboard')
 def dashboard():
-    return render_template('user_dashboard.html')
 
+    conn = sqlite3.connect('cloudpass.db')
+    cur = conn.cursor()
 
+    # Total Passes
+    cur.execute("SELECT COUNT(*) FROM bus_pass")
+    total = cur.fetchone()[0]
+
+    # Pending Passes
+    cur.execute(
+        "SELECT COUNT(*) FROM bus_pass WHERE status='Pending'"
+    )
+    pending = cur.fetchone()[0]
+
+    # Approved Passes
+    cur.execute(
+        "SELECT COUNT(*) FROM bus_pass WHERE status='Approved'"
+    )
+    approved = cur.fetchone()[0]
+
+    # Recent Passes
+    cur.execute(
+        """
+        SELECT pass_id,
+               source_city,
+               destination_city,
+               pass_type,
+               status
+        FROM bus_pass
+        ORDER BY id DESC
+        LIMIT 5
+        """
+    )
+
+    recent = cur.fetchall()
+
+    conn.close()
+
+    return render_template(
+        'user_dashboard.html',
+        total=total,
+        pending=pending,
+        approved=approved,
+        recent=recent
+    )
 # ==========================
 # APPLY BUS PASS
 # ==========================
